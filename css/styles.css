@@ -479,6 +479,7 @@ img { max-width: 100%; display: block; }
 .product-card { overflow: hidden; }
 .product-card .ph-wrap {
   position: relative;
+  cursor: pointer;
   height: 380px;
   border: 1px solid var(--border);
   overflow: hidden;
@@ -936,3 +937,34 @@ body.lightbox-open { overflow: hidden; }
   .product-name { font-size: 22px; }
   .price-row { font-size: 15px; }
 }
+
+/* ---------- Visor de vestidos ---------- */
+.price-value { cursor: pointer; }
+.dress-viewer { flex-direction: column; gap: 14px; padding: 56px 64px 84px; }
+.dress-viewer:not([hidden]) { display: flex; align-items: center; justify-content: center; }
+.dress-viewer img { max-height: calc(100vh - 150px); width: auto; max-width: 100%; transition: opacity 0.2s ease; cursor: pointer; }
+.dv-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(15,13,12,0.55); border: 1px solid var(--border); color: var(--fg);
+  font-size: 28px; line-height: 1; cursor: pointer; transition: border-color 0.3s ease, color 0.3s ease;
+}
+.dv-nav:hover { border-color: var(--accent); color: var(--accent); }
+.dv-prev { left: 18px; } .dv-next { right: 18px; }
+.dv-bar { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.dv-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--fg); }
+.dv-modes { display: inline-flex; gap: 22px; }
+.dv-modes button {
+  background: none; border: none; padding: 0 0 3px; cursor: pointer; color: var(--muted);
+  font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  border-bottom: 1px solid transparent; transition: color 0.3s ease, border-color 0.3s ease;
+}
+.dv-modes button.on { color: var(--accent); border-bottom-color: var(--accent); }
+@media (max-width: 700px) {
+  .dress-viewer { padding: 52px 12px 96px; }
+  .dv-nav { top: auto; bottom: 20px; transform: none; width: 40px; height: 40px; }
+  .dv-prev { left: 14px; } .dv-next { right: 14px; }
+}
+.dv-bar { pointer-events: none; }
+.dv-bar .dv-modes button { pointer-events: auto; }
+.dress-viewer { background: rgba(8,7,6,0.985); }

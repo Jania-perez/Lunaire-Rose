@@ -459,15 +459,116 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Precio "Consultar": oculto por defecto, aparece al hacer clic.
+  // Precio "Consultar": oculto por defecto; un clic lo muestra y otro clic lo oculta.
   document.querySelectorAll('[data-price-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const row = btn.closest('[data-price-row]');
-      const value = row.querySelector('[data-price-value]');
-      value.classList.add('shown');
-      btn.classList.add('hidden-after');
+    const row = btn.closest('[data-price-row]');
+    const value = row.querySelector('[data-price-value]');
+    value.setAttribute('role', 'button');
+    value.setAttribute('tabindex', '0');
+    value.setAttribute('aria-label', 'Ocultar precio');
+    const show = () => { value.classList.add('shown'); btn.classList.add('hidden-after'); };
+    const hide = () => { value.classList.remove('shown'); btn.classList.remove('hidden-after'); btn.focus({ preventScroll: true }); };
+    btn.addEventListener('click', show);
+    value.addEventListener('click', hide);
+    value.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hide(); }
     });
   });
+
+  // Colección: al tocar un vestido se amplía en un visor sobrio, con opción de
+  // ver la foto con modelo o solo el vestido, y flechas para pasar al siguiente.
+  const dressCards = Array.from(document.querySelectorAll('.product-card'));
+  if (dressCards.length) {
+    const items = dressCards.map((card) => {
+      const m = card.querySelector('.img-model'), f = card.querySelector('.img-flat');
+      return {
+        name: (card.querySelector('.product-name') || {}).textContent || '',
+        model: m && m.getAttribute('src'), flat: f && f.getAttribute('src'),
+        modelAlt: m ? m.alt : '', flatAlt: f ? f.alt : ''
+      };
+    });
+    const viewer = document.createElement('div');
+    viewer.className = 'lightbox dress-viewer';
+    viewer.hidden = true;
+    viewer.setAttribute('role', 'dialog');
+    viewer.setAttribute('aria-modal', 'true');
+    viewer.innerHTML =
+      '<button type="button" class="lightbox-close" aria-label="Cerrar">\u2715</button>' +
+      '<button type="button" class="dv-nav dv-prev" aria-label="Vestido anterior">\u2039</button>' +
+      '<img alt="">' +
+      '<button type="button" class="dv-nav dv-next" aria-label="Vestido siguiente">\u203A</button>' +
+      '<div class="dv-bar"><span class="dv-name"></span>' +
+      '<span class="dv-modes"><button type="button" data-mode="model">Modelo</button><button type="button" data-mode="flat">Vestido</button></span></div>';
+    document.body.appendChild(viewer);
+    const vImg = viewer.querySelector('img');
+    const vName = viewer.querySelector('.dv-name');
+    const modeBtns = viewer.querySelectorAll('[data-mode]');
+    let idx = 0, mode = 'model', lastCard = null;
+
+    const render = (animate) => {
+      const it = items[idx];
+      if (!it.flat) mode = 'model';
+      const src = mode === 'flat' ? it.flat : it.model;
+      const apply = () => {
+        vImg.src = src;
+        vImg.alt = mode === 'flat' ? it.flatAlt : it.modelAlt;
+        vImg.style.opacity = '';
+      };
+      vName.textContent = it.name;
+      modeBtns.forEach((b) => {
+        b.classList.toggle('on', b.dataset.mode === mode);
+        b.hidden = !it.flat;
+      });
+      if (animate) {
+        vImg.style.opacity = '0';
+        setTimeout(apply, 180);
+      } else apply();
+    };
+    const open = (i, card) => {
+      idx = i; mode = 'model'; lastCard = card;
+      render(false);
+      viewer.hidden = false;
+      document.body.classList.add('lightbox-open');
+      viewer.querySelector('.lightbox-close').focus();
+    };
+    const close = () => {
+      viewer.hidden = true;
+      document.body.classList.remove('lightbox-open');
+      if (lastCard) lastCard.querySelector('.ph-wrap').focus({ preventScroll: true });
+    };
+    const step = (d) => { idx = (idx + d + items.length) % items.length; render(true); };
+
+    dressCards.forEach((card, i) => {
+      const wrap = card.querySelector('.ph-wrap');
+      wrap.setAttribute('tabindex', '0');
+      wrap.setAttribute('role', 'button');
+      wrap.setAttribute('aria-label', 'Ver ' + items[i].name + ' en grande');
+      wrap.addEventListener('click', () => open(i, card));
+      wrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i, card); }
+      });
+    });
+    viewer.querySelector('.lightbox-close').addEventListener('click', close);
+    viewer.querySelector('.dv-prev').addEventListener('click', () => step(-1));
+    viewer.querySelector('.dv-next').addEventListener('click', () => step(1));
+    modeBtns.forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; render(true); }));
+    vImg.addEventListener('click', () => { if (items[idx].flat) { mode = mode === 'model' ? 'flat' : 'model'; render(true); } });
+    viewer.addEventListener('click', (e) => { if (e.target === viewer) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (viewer.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+    // Deslizar en pantallas táctiles para cambiar de vestido.
+    let tx = null;
+    viewer.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+    viewer.addEventListener('touchend', (e) => {
+      if (tx === null) return;
+      const dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
 
   // Aviso de cookies: se muestra una vez por visitante (localStorage), con
   // manejo defensivo por si el navegador bloquea el storage.
