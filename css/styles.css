@@ -917,3 +917,22 @@ body.lightbox-open { overflow: hidden; }
   .welcome-grid .qr-link { width: 100%; max-width: 300px; flex: none; margin: 0 auto; }
   .welcome-grid .qr-card img { width: 100%; max-width: 300px; flex: none; }
 }
+
+/* =====================================================================
+   TEXTOS MÁS GRANDES EN ESCRITORIO (el celular conserva sus tamaños)
+   ===================================================================== */
+@media (min-width: 1100px) {
+  .hero-content p { font-size: 19px; max-width: 520px; }
+  .plan-lead, .wb-lead { font-size: 19px; max-width: 700px; }
+  .value-text, .cita-lead, .visit-card .contact-info, .hours-row, .footer-brand p { font-size: 16px; }
+  .faq-a p, .faq-q { font-size: 17px; }
+  .contact-info, .footer-hours, .legal-list, .cookie-banner p, #cookie-banner p { font-size: 15px; }
+  .mv-block p { font-size: 26px; }
+  .review-text, .review-card p { font-size: 20px; }
+  .review-name, .cita-note, .map-address, .plan-frame figcaption { font-size: 14px; }
+  .field input, .field select, .field textarea { font-size: 17px; }
+  .field label, .bento-stat .lbl { font-size: 13px; }
+  .view-cta p { font-size: 26px; }
+  .product-name { font-size: 22px; }
+  .price-row { font-size: 15px; }
+}
