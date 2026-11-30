@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jania-perez.github.io/Lunaire-Rose/assets/hero.png">
 
 <link rel="preload" as="image" href="assets/instalaciones.webp" type="image/webp">
-<link rel="stylesheet" href="css/styles.css?v=20261129">
+<link rel="stylesheet" href="css/styles.css?v=20261130">
 <!-- Sin JavaScript no hay navegación por vistas: se muestra todo el contenido en una sola página. -->
 <noscript><style>.view { display: block !important; }</style></noscript>
 </head>
@@ -75,7 +75,7 @@
         </div>
         <figure class="qr-card">
           <a href="bienvenida.html" class="qr-link" aria-label="Abrir la página del video de bienvenida">
-            <img src="assets/qr-bienvenida.png?v=20261129" alt="Código QR que abre la página del video de bienvenida de Lunaire Rose" width="272" height="272">
+            <img src="assets/qr-bienvenida.png?v=20261130" alt="Código QR que abre la página del video de bienvenida de Lunaire Rose" width="272" height="272">
           </a>
           <figcaption>Este QR es para ver el video de bienvenida. Dale clic o escanéalo.</figcaption>
         </figure>
@@ -155,7 +155,6 @@
           <img id="plan-img" src="assets/instalaciones.webp" width="1024" height="1024" decoding="async" fetchpriority="high" alt="Diseño de las instalaciones de la boutique Lunaire Rose">
         </button>
         <div class="plan-empty"><span>Imagen de las instalaciones próximamente</span></div>
-        <figcaption>Toca la imagen para ampliarla</figcaption>
       </figure>
     </div>
 
@@ -163,23 +162,45 @@
     <div id="resenas" class="container">
       <p class="eyebrow" style="text-align:center; margin-bottom:8px;">03 — Lo que dicen</p>
       <h2 class="section-title">Nuestras clientas</h2>
-      <div class="review-grid">
-        <div class="review-card reveal">
+      <div class="review-carousel reveal">
+        <div class="review-track" id="review-track" tabindex="0" aria-label="Reseñas de clientas">
+        <div class="review-card">
           <div class="review-stars">★★★★★</div>
           <p class="review-text">"La atención fue impecable y el vestido se sentía hecho a mi medida. Llegué a un evento y todas preguntaron de dónde lo saqué."</p>
           <div class="review-name">Valentina R.</div>
         </div>
-        <div class="review-card reveal">
+        <div class="review-card">
           <div class="review-stars">★★★★★</div>
           <p class="review-text">"Calidad que se nota desde que entras al local. Pedí asesoría por WhatsApp y me guiaron en cada detalle, sin apuros."</p>
           <div class="review-name">Camila S.</div>
         </div>
-        <div class="review-card reveal">
+        <div class="review-card">
           <div class="review-stars">★★★★★</div>
           <p class="review-text">"Mi vestido de graduación fue un éxito. Lunaire Rose entendió exactamente lo que quería sin tener que explicarlo dos veces."</p>
           <div class="review-name">Isabella M.</div>
         </div>
-      </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"La reserva por WhatsApp fue clara y puntual. El vestido me quedó perfecto para la boda de mi hermana."</p>
+          <div class="review-name">Daniela P.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Un lugar tranquilo y muy elegante. Me asesoraron sin presionarme y salí con el vestido que soñaba."</p>
+          <div class="review-name">Mariana L.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Los acabados son hermosos: costuras, tela, cada detalle. Se nota que cuidan cada pieza."</p>
+          <div class="review-name">Sofía G.</div>
+        </div>
+        </div>
+        <div class="review-nav">
+          <button type="button" class="rv-btn" id="rv-prev" aria-label="Reseña anterior">‹</button>
+          <div class="rv-dots" id="rv-dots"></div>
+          <button type="button" class="rv-btn" id="rv-next" aria-label="Reseña siguiente">›</button>
+        </div>
+      </div></div>
     </div>
   </section>
 
@@ -238,10 +259,6 @@
 
   <!-- ============ CONTACTO / AGENDAR CITA ============ -->
   <section class="view" id="view-contacto" data-view="contacto" aria-label="Contacto y agendamiento">
-    <div class="view-head container">
-      <p class="eyebrow">Visítanos</p>
-      <h2 class="section-title">Agenda tu cita</h2>
-    </div>
     <div id="contacto" class="container contact-layout">
 
       <form id="cita-form" class="cita-card" novalidate>
@@ -421,6 +438,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=20261129" defer></script>
+<script src="js/main.js?v=20261130" defer></script>
 </body>
 </html>

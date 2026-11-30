@@ -203,6 +203,42 @@ document.addEventListener('DOMContentLoaded', () => {
     normalizeHash(start);
   }
 
+  // ---------- Reseñas: carrusel ----------
+  const rvTrack = document.getElementById('review-track');
+  if (rvTrack) {
+    const cards = Array.from(rvTrack.children);
+    const dotsBox = document.getElementById('rv-dots');
+    const dots = cards.map((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button'; d.className = 'rv-dot'; d.setAttribute('aria-label', 'Ir a la reseña ' + (i + 1));
+      d.addEventListener('click', () => go(i, true));
+      dotsBox.appendChild(d); return d;
+    });
+    const stepW = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : rvTrack.clientWidth);
+    const current = () => Math.round(rvTrack.scrollLeft / stepW());
+    const maxIdx = () => Math.max(0, Math.round((rvTrack.scrollWidth - rvTrack.clientWidth) / stepW()));
+    const go = (i, user) => { if (user) stopAuto(); rvTrack.scrollTo({ left: Math.max(0, Math.min(i, maxIdx())) * stepW() }); };
+    const sync = () => { const c = current(); dots.forEach((d, i) => d.classList.toggle('on', i === c)); };
+    rvTrack.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    window.addEventListener('resize', sync);
+    document.getElementById('rv-prev').addEventListener('click', () => go(current() - 1, true));
+    document.getElementById('rv-next').addEventListener('click', () => go(current() + 1, true));
+    let auto = null;
+    const stopAuto = () => { clearInterval(auto); auto = null; };
+    const startAuto = () => {
+      if (reduceMotionRv || auto) return;
+      auto = setInterval(() => {
+        if (!rvTrack.offsetParent) return; // vista oculta
+        const c = current();
+        rvTrack.scrollTo({ left: (c >= maxIdx() ? 0 : c + 1) * stepW() });
+      }, 6000);
+    };
+    const reduceMotionRv = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ['mouseenter', 'focusin', 'touchstart'].forEach((ev) => rvTrack.parentElement.addEventListener(ev, stopAuto, { passive: true }));
+    rvTrack.parentElement.addEventListener('mouseleave', startAuto);
+    sync(); startAuto();
+  }
+
   // ---------- Preguntas frecuentes (acordeón) ----------
   document.querySelectorAll('.faq-q').forEach((btn) => {
     btn.addEventListener('click', () => {
