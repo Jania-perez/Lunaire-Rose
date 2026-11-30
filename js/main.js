@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ---------- Instalaciones: imagen ampliable ----------
-  // Mientras no exista assets/instalaciones.png se muestra un marcador en su lugar.
+  // Mientras no exista assets/instalaciones.webp se muestra un marcador en su lugar.
   const planFrame = document.getElementById('plan-frame');
   const planImg = document.getElementById('plan-img');
   const planOpen = document.getElementById('plan-open');

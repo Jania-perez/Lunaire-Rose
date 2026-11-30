@@ -15,7 +15,8 @@
 <meta property="og:url" content="https://jania-perez.github.io/Lunaire-Rose/">
 <meta property="og:image" content="https://jania-perez.github.io/Lunaire-Rose/assets/hero.png">
 
-<link rel="stylesheet" href="css/styles.css?v=20261127">
+<link rel="preload" as="image" href="assets/instalaciones.webp" type="image/webp">
+<link rel="stylesheet" href="css/styles.css?v=20261128">
 <!-- Sin JavaScript no hay navegación por vistas: se muestra todo el contenido en una sola página. -->
 <noscript><style>.view { display: block !important; }</style></noscript>
 </head>
@@ -74,7 +75,7 @@
         </div>
         <figure class="qr-card">
           <a href="bienvenida.html" class="qr-link" aria-label="Abrir la página del video de bienvenida">
-            <img src="assets/qr-bienvenida.png?v=20261127" alt="Código QR que abre la página del video de bienvenida de Lunaire Rose" width="272" height="272">
+            <img src="assets/qr-bienvenida.png?v=20261128" alt="Código QR que abre la página del video de bienvenida de Lunaire Rose" width="272" height="272">
           </a>
           <figcaption>Este QR es para ver el video de bienvenida. Dale clic o escanéalo.</figcaption>
         </figure>
@@ -149,9 +150,9 @@
       <p class="eyebrow" style="text-align:center; margin-bottom:8px;">02 — Instalaciones</p>
       <h2 class="section-title">Diseño de nuestras instalaciones</h2>
       <p class="plan-lead">Un vistazo al diseño de nuestro espacio, pensado para que cada visita sea cómoda y tranquila.</p>
-      <figure class="plan-frame reveal" id="plan-frame">
+      <figure class="plan-frame" id="plan-frame">
         <button type="button" class="plan-open" id="plan-open" aria-label="Ampliar la imagen de las instalaciones">
-          <img id="plan-img" src="assets/instalaciones.png" alt="Diseño de las instalaciones de la boutique Lunaire Rose">
+          <img id="plan-img" src="assets/instalaciones.webp" width="1024" height="1024" decoding="async" fetchpriority="high" alt="Diseño de las instalaciones de la boutique Lunaire Rose">
         </button>
         <div class="plan-empty"><span>Imagen de las instalaciones próximamente</span></div>
         <figcaption>Toca la imagen para ampliarla</figcaption>
@@ -420,6 +421,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=20261127" defer></script>
+<script src="js/main.js?v=20261128" defer></script>
 </body>
 </html>
