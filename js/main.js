@@ -6,9 +6,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // nuevo antes de navegar, para que no se sienta como un salto brusco.
   const transitionEl = document.getElementById('page-transition');
   if (transitionEl) {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => transitionEl.classList.add('hidden'));
-    });
+    // Primera visita de la sesión a la página principal: la marca se "dibuja" un instante.
+    let showIntro = false;
+    if (document.getElementById('hero-bg')) {
+      try {
+        showIntro = !sessionStorage.getItem('lr-intro');
+        sessionStorage.setItem('lr-intro', '1');
+      } catch (e) { /* storage no disponible: sin intro */ }
+    }
+    if (showIntro) transitionEl.classList.add('intro');
+    const hideCover = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      transitionEl.classList.add('hidden');
+      setTimeout(() => transitionEl.classList.remove('intro'), 600);
+    }));
+    if (showIntro) setTimeout(hideCover, 1900); else hideCover();
 
     // Al volver con "atrás", el navegador restaura la página desde su caché con la
     // cortina todavía puesta: se quita aquí para que no quede la pantalla oscura.
@@ -203,6 +214,31 @@ document.addEventListener('DOMContentLoaded', () => {
     normalizeHash(start);
   }
 
+  // ---------- Horario: "Abierto ahora / Cerrado" (hora de Colombia) ----------
+  const openStatus = document.getElementById('open-status');
+  if (openStatus) {
+    const OPEN = 8 * 60, CLOSE = 17 * 60;
+    const fmt = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return ((h + 11) % 12 + 1) + ':' + mm + (h < 12 ? ' a. m.' : ' p. m.'); };
+    const render = () => {
+      let day = 1, mins = 0;
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bogota', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+        const get = (t) => parts.find((p) => p.type === t).value;
+        day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+        mins = parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10);
+      } catch (e) { const d = new Date(); day = d.getDay(); mins = d.getHours() * 60 + d.getMinutes(); }
+      let open = false, sub;
+      if (day >= 1 && day <= 6 && mins >= OPEN && mins < CLOSE) { open = true; sub = 'cerramos a las ' + fmt(CLOSE); }
+      else if (day >= 1 && day <= 6 && mins < OPEN) sub = 'abrimos hoy a las ' + fmt(OPEN);
+      else if (day === 6 || day === 0) sub = 'abrimos el lunes a las ' + fmt(OPEN);
+      else sub = 'abrimos mañana a las ' + fmt(OPEN);
+      openStatus.className = 'open-status' + (open ? ' is-open' : '');
+      openStatus.innerHTML = '<span class="dot"></span><span><strong>' + (open ? 'Abierto ahora' : 'Cerrado ahora') + '</strong> <span class="sub">· ' + sub + '</span></span>';
+    };
+    render();
+    setInterval(render, 60000);
+  }
+
   // ---------- Reseñas: carrusel ----------
   const rvTrack = document.getElementById('review-track');
   if (rvTrack) {
@@ -382,10 +418,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (data.mensaje) lines.push(`Mensaje: ${data.mensaje}`);
 
       const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-      const w = window.open(url, '_blank');
-      if (w) w.opener = null;
       fallbackLink.href = url;
-      fallbackWrap.hidden = false;
+      const okBox = document.getElementById('cita-ok');
+      const openWa = () => {
+        const w = window.open(url, '_blank');
+        if (w) w.opener = null;
+        fallbackWrap.hidden = false;
+      };
+      if (okBox) {
+        okBox.hidden = false;
+        setTimeout(openWa, 1000);
+        setTimeout(() => { okBox.hidden = true; }, 3000);
+      } else openWa();
     });
   }
 

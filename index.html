@@ -17,13 +17,13 @@
 
 <link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/instalaciones.webp" type="image/webp">
-<link rel="stylesheet" href="css/styles.css?v=20261130">
+<link rel="stylesheet" href="css/styles.css?v=20261201">
 <!-- Sin JavaScript no hay navegación por vistas: se muestra todo el contenido en una sola página. -->
 <noscript><style>.view { display: block !important; }</style></noscript>
 </head>
 <body>
 
-<div id="page-transition" aria-hidden="true"></div>
+<div id="page-transition" aria-hidden="true"><svg class="pt-brand" viewBox="0 0 520 70" role="presentation"><text x="260" y="48" text-anchor="middle">LUNAIRE ROSE</text></svg></div>
 
 <!-- Íconos reutilizables -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -76,7 +76,7 @@
         </div>
         <figure class="qr-card">
           <a href="bienvenida.html" class="qr-link" aria-label="Abrir la página del video de bienvenida">
-            <img src="assets/qr-bienvenida.png?v=20261130" alt="Código QR que abre la página del video de bienvenida de Lunaire Rose" width="272" height="272">
+            <img src="assets/qr-bienvenida.png?v=20261201" alt="Código QR que abre la página del video de bienvenida de Lunaire Rose" width="272" height="272">
           </a>
           <figcaption>Este QR es para ver el video de bienvenida. Dale clic o escanéalo.</figcaption>
         </figure>
@@ -263,6 +263,11 @@
     <div id="contacto" class="container contact-layout">
 
       <form id="cita-form" class="cita-card" novalidate>
+        <div class="cita-ok" id="cita-ok" hidden role="status">
+          <svg viewBox="0 0 52 52" width="72" height="72" aria-hidden="true"><circle class="ok-ring" cx="26" cy="26" r="23"/><path class="ok-tick" d="M15 27l8 8 14-16"/></svg>
+          <p class="ok-title">Solicitud lista</p>
+          <p class="ok-sub">Abriendo WhatsApp para enviarla…</p>
+        </div>
         <h3 class="card-title">Reserva tu visita</h3>
         <p class="cita-lead">Cuéntanos cuándo quieres venir y te confirmamos por WhatsApp.</p>
 
@@ -318,6 +323,7 @@
         </p>
         <div class="hours-box">
           <div class="legal-title">Horario de atención</div>
+          <div class="open-status" id="open-status" aria-live="polite"></div>
           <div class="hours-row"><span>Lunes a sábado</span><span>8:00 a. m. – 5:00 p. m.</span></div>
           <div class="hours-row"><span>Domingo</span><span>Cerrado</span></div>
         </div>
@@ -439,6 +445,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=20261130" defer></script>
+<script src="js/main.js?v=20261201" defer></script>
 </body>
 </html>
