@@ -17,9 +17,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (showIntro) transitionEl.classList.add('intro');
     const hideCover = () => requestAnimationFrame(() => requestAnimationFrame(() => {
       transitionEl.classList.add('hidden');
+      document.documentElement.classList.remove('intro-wait'); // reanuda las animaciones de entrada
+      window.lrIntroDone = true;
+      (window.lrAfterIntro || []).forEach((fn) => fn());
       setTimeout(() => transitionEl.classList.remove('intro'), 600);
     }));
-    if (showIntro) setTimeout(hideCover, 1900); else hideCover();
+    if (showIntro) setTimeout(hideCover, 1500); else hideCover();
 
     // Al volver con "atrás", el navegador restaura la página desde su caché con la
     // cortina todavía puesta: se quita aquí para que no quede la pantalla oscura.
@@ -477,7 +480,10 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => caretEl.classList.add('done'), 900);
       }
     };
-    setTimeout(typeLine1, 500);
+    // El eslogan se escribe cuando termina la pantalla de carga.
+    const startTyping = () => setTimeout(typeLine1, 450);
+    if (window.lrIntroDone) startTyping();
+    else (window.lrAfterIntro = window.lrAfterIntro || []).push(startTyping);
   }
 
   // Cursor personalizado: solo en dispositivos con mouse real (no táctiles).

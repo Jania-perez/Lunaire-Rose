@@ -1053,15 +1053,28 @@ body::after {
 @keyframes okDraw { to { stroke-dashoffset: 0; } }
 @keyframes okIn { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---------- Pantalla de carga con la marca (solo primera visita de la sesión) ---------- */
+/* ---------- Pantalla de carga con la marca (solo primera visita de la sesión, 1,5 s) ---------- */
 .pt-brand { display: none; width: min(78vw, 460px); height: auto; overflow: visible; }
 #page-transition.intro { display: flex; align-items: center; justify-content: center; }
-#page-transition.intro .pt-brand { display: block; }
+#page-transition.intro .pt-brand { display: block; animation: brandZoom 1.6s cubic-bezier(0.22,1,0.36,1) both; transition: transform 0.5s ease, opacity 0.4s ease; }
+#page-transition.intro.hidden .pt-brand { transform: scale(1.1); opacity: 0; }
 .pt-brand text {
   font-family: 'Cormorant Garamond', serif; font-size: 50px; letter-spacing: 9px; fill: transparent;
   stroke: var(--accent); stroke-width: 1; stroke-dasharray: 520; stroke-dashoffset: 520;
-  animation: brandDraw 1.5s ease forwards, brandFill 0.6s 1.1s ease forwards;
+  animation: brandDraw 0.9s ease forwards, brandFill 0.5s 0.6s ease forwards, brandGlow 0.5s 0.95s ease both;
 }
+.pt-moon { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: moonIn 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+.pt-line { fill: var(--accent); transform-box: fill-box; transform-origin: center; transform: scaleX(0); animation: lineOut 0.8s 0.35s cubic-bezier(0.22,1,0.36,1) forwards; }
 @keyframes brandDraw { to { stroke-dashoffset: 0; } }
 @keyframes brandFill { to { fill: var(--accent); stroke-width: 0.4; } }
-@media (prefers-reduced-motion: reduce) { .pt-brand text { animation: brandFill 0.5s ease forwards; stroke-dashoffset: 0; } }
+@keyframes brandGlow { 0%,100% { filter: drop-shadow(0 0 0 rgba(201,162,75,0)); } 50% { filter: drop-shadow(0 0 14px rgba(201,162,75,0.6)); } }
+@keyframes moonIn { from { opacity: 0; transform: rotate(-70deg) scale(0.3); } to { opacity: 1; transform: none; } }
+@keyframes lineOut { to { transform: scaleX(1); } }
+@keyframes brandZoom { from { transform: scale(0.92); } to { transform: scale(1); } }
+
+/* Mientras dura la pantalla de carga, las animaciones de entrada esperan (se ven completas al terminar). */
+html.intro-wait .hero-in, html.intro-wait .view.active { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .pt-brand text { animation: brandFill 0.4s ease forwards; stroke-dashoffset: 0; }
+  .pt-moon, .pt-line { animation: none; transform: none; }
+}

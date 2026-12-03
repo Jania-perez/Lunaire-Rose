@@ -15,15 +15,16 @@
 <meta property="og:url" content="https://jania-perez.github.io/Lunaire-Rose/">
 <meta property="og:image" content="https://jania-perez.github.io/Lunaire-Rose/assets/hero-og.jpg">
 
+<script>try{if(!sessionStorage.getItem("lr-intro"))document.documentElement.classList.add("intro-wait")}catch(e){}</script>
 <link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/instalaciones.webp" type="image/webp">
-<link rel="stylesheet" href="css/styles.css?v=20261201">
+<link rel="stylesheet" href="css/styles.css?v=20261202">
 <!-- Sin JavaScript no hay navegación por vistas: se muestra todo el contenido en una sola página. -->
-<noscript><style>.view { display: block !important; }</style></noscript>
+<noscript><style>.view { display: block !important; } html.intro-wait .hero-in, html.intro-wait .view.active { animation-play-state: running; }</style></noscript>
 </head>
 <body>
 
-<div id="page-transition" aria-hidden="true"><svg class="pt-brand" viewBox="0 0 520 70" role="presentation"><text x="260" y="48" text-anchor="middle">LUNAIRE ROSE</text></svg></div>
+<div id="page-transition" aria-hidden="true"><svg class="pt-brand" viewBox="0 0 520 130" role="presentation"><path class="pt-moon" d="M268 6a16 16 0 1 0 0 32a20 20 0 0 1 0-32z"/><text x="260" y="92" text-anchor="middle">LUNAIRE ROSE</text><rect class="pt-line" x="130" y="108" width="260" height="1"/></svg></div>
 
 <!-- Íconos reutilizables -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -76,7 +77,7 @@
         </div>
         <figure class="qr-card">
           <a href="bienvenida.html" class="qr-link" aria-label="Abrir la página del video de bienvenida">
-            <img src="assets/qr-bienvenida.png?v=20261201" alt="Código QR que abre la página del video de bienvenida de Lunaire Rose" width="272" height="272">
+            <img src="assets/qr-bienvenida.png?v=20261202" alt="Código QR que abre la página del video de bienvenida de Lunaire Rose" width="272" height="272">
           </a>
           <figcaption>Este QR es para ver el video de bienvenida. Dale clic o escanéalo.</figcaption>
         </figure>
@@ -445,6 +446,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=20261201" defer></script>
+<script src="js/main.js?v=20261202" defer></script>
 </body>
 </html>
