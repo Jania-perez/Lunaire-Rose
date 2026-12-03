@@ -13,8 +13,9 @@
 <meta property="og:description" content="Piezas exclusivas, confeccionadas a mano en Cartagena, Colombia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jania-perez.github.io/Lunaire-Rose/">
-<meta property="og:image" content="https://jania-perez.github.io/Lunaire-Rose/assets/hero.png">
+<meta property="og:image" content="https://jania-perez.github.io/Lunaire-Rose/assets/hero-og.jpg">
 
+<link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/instalaciones.webp" type="image/webp">
 <link rel="stylesheet" href="css/styles.css?v=20261130">
 <!-- Sin JavaScript no hay navegación por vistas: se muestra todo el contenido en una sola página. -->
@@ -52,7 +53,7 @@
   <!-- ============ INICIO ============ -->
   <section class="view" id="view-inicio" data-view="inicio" aria-label="Inicio">
     <header id="inicio">
-      <img src="assets/hero.png" alt="Modelo con vestido dorado de Lunaire Rose, sentada bajo un foco de luz entre confeti" id="hero-bg">
+      <img src="assets/hero.webp" fetchpriority="high" decoding="async" alt="Modelo con vestido dorado de Lunaire Rose, sentada bajo un foco de luz entre confeti" id="hero-bg">
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-content hero-in">
         <p class="eyebrow">Boutique de vestidos · Cartagena</p>
@@ -130,7 +131,7 @@
     <div id="nosotros" class="container">
       <div class="bento-grid">
         <div class="bento-tile bento-facade reveal">
-          <img src="assets/fachada.png" alt="Fachada de la boutique Lunaire Rose, entrada de mármol con candelabro dorado">
+          <img src="assets/fachada.webp" alt="Fachada de la boutique Lunaire Rose, entrada de mármol con candelabro dorado">
         </div>
         <div class="bento-tile bento-quote reveal">
           <p>"Cada rincón de Lunaire Rose está pensado para que te sientas tan especial como la pieza que te llevas."</p>
@@ -140,7 +141,7 @@
           <div class="lbl">Desde</div>
         </div>
         <div class="bento-tile bento-interior reveal">
-          <img src="assets/interior.png" alt="Interior de la boutique Lunaire Rose, exhibidores dorados con vestidos">
+          <img src="assets/interior.webp" alt="Interior de la boutique Lunaire Rose, exhibidores dorados con vestidos">
         </div>
       </div>
     </div>
@@ -215,8 +216,8 @@
 
         <div class="product-card reveal">
           <div class="ph-wrap">
-            <img class="img-model" src="assets/vestidos/noche-clasico.png" alt="Vestido Noche Clásico: vestido negro off-shoulder con guantes y perlas, iluminación de foco">
-            <img class="img-flat" src="assets/vestidos/noche-clasico-flat.png" alt="Vestido Noche Clásico visto solo, sin modelo">
+            <img class="img-model" src="assets/vestidos/noche-clasico.webp" alt="Vestido Noche Clásico: vestido negro off-shoulder con guantes y perlas, iluminación de foco">
+            <img class="img-flat" loading="lazy" decoding="async" src="assets/vestidos/noche-clasico-flat.webp" alt="Vestido Noche Clásico visto solo, sin modelo">
           </div>
           <div class="product-name">Vestido Noche Clásico</div>
           <div class="price-row" data-price-row>
@@ -227,8 +228,8 @@
 
         <div class="product-card reveal">
           <div class="ph-wrap">
-            <img class="img-model" src="assets/vestidos/ibiza-blanco.png" alt="Vestido Ibiza Blanco: vestido halter color crudo con abertura, apoyada en pared de piedra">
-            <img class="img-flat" src="assets/vestidos/ibiza-blanco-flat.png" alt="Vestido Ibiza Blanco visto solo, sin modelo">
+            <img class="img-model" src="assets/vestidos/ibiza-blanco.webp" alt="Vestido Ibiza Blanco: vestido halter color crudo con abertura, apoyada en pared de piedra">
+            <img class="img-flat" loading="lazy" decoding="async" src="assets/vestidos/ibiza-blanco-flat.webp" alt="Vestido Ibiza Blanco visto solo, sin modelo">
           </div>
           <div class="product-name">Vestido Ibiza Blanco</div>
           <div class="price-row" data-price-row>
@@ -239,8 +240,8 @@
 
         <div class="product-card reveal">
           <div class="ph-wrap">
-            <img class="img-model" src="assets/vestidos/satin-dorado.png" alt="Vestido Satín Dorado: vestido negro con cinturón dorado, pose editorial en el piso">
-            <img class="img-flat" src="assets/vestidos/satin-dorado-flat.png" alt="Vestido Satín Dorado visto solo, sin modelo">
+            <img class="img-model" src="assets/vestidos/satin-dorado.webp" alt="Vestido Satín Dorado: vestido negro con cinturón dorado, pose editorial en el piso">
+            <img class="img-flat" loading="lazy" decoding="async" src="assets/vestidos/satin-dorado-flat.webp" alt="Vestido Satín Dorado visto solo, sin modelo">
           </div>
           <div class="product-name">Vestido Satín Dorado</div>
           <div class="price-row" data-price-row>
